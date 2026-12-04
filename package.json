@@ -1,0 +1,52 @@
+{
+  "name": "dsh-study-desk",
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Study desk: read PDFs in the right Sidebar of DeepSeek Harness, highlight text, add draggable notes, ask with screenshots, and generate an annotated copy plus a class summary.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crg64st5y6-beep/dsh-chajian-ch.git"
+  },
+  "homepage": "https://github.com/crg64st5y6-beep/dsh-chajian-ch#readme",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "pdf",
+    "study",
+    "annotation"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "scripts": {
+    "build": "node src/build.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-api-workspace-files",
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-file-upload"
+      ]
+    }
+  }
+}
